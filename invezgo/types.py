@@ -3020,7 +3020,7 @@ class FinancialStatementResponse(TypedDict):
     #: Hierarchical statement accounts (BS/IS/CF per `statement`) ordered by display_order; accounts whose values are all 0 are omitted; null when no account has a value
     rows: Optional[List[FinancialStatementRows]]
 
-    #: Report periods, latest first, at most `limit` (default 8); null when the company has no report for the selection
+    #: Report periods, latest first, at most `limit` (default 8 for `type=Q`, 2 otherwise); null when the company has no report for the selection
     columns: Optional[List[FinancialStatementColumns]]
 
 
@@ -3043,7 +3043,7 @@ class FinancialStatementChartResponse(TypedDict):
     #: Account name; null when `account` is not found in the statement
     name: Optional[str]
 
-    #: Data points per period, latest first, at most `limit` (default 8); null when the company has no report for the selection
+    #: Data points per period, latest first, at most `limit` (default 8 for `type=Q`, 2 otherwise); null when the company has no report for the selection
     points: Optional[List[FinancialStatementChartPoints]]
 
     #: Charted account ID (echoes `account`); null when not found
@@ -3098,7 +3098,7 @@ class KeystatResponse(TypedDict):
     #: Key statistics ordered by name (A-Z); statistics whose values are all 0 are omitted; null when none has a value
     rows: Optional[List[KeystatRows]]
 
-    #: Report periods, latest first, at most `limit` (default 8); null when the company has no data for the selection
+    #: Report periods, latest first, at most `limit` (default 8 for `type=Q`, 2 otherwise); null when the company has no data for the selection
     columns: Optional[List[KeystatColumns]]
 
 
@@ -4896,12 +4896,12 @@ SankeyChartBuyer = Literal["ALL", "F", "D"]
 SankeyChartSeller = Literal["ALL", "F", "D"]
 SankeyChartMarket = Literal["RG", "NG", "TN"]
 FinancialStatementStatement = Literal["BS", "IS", "CF"]
-FinancialStatementType = Literal["FY", "Q", "Q1", "Q2", "Q3", "Q4"]
+FinancialStatementType = Literal["FY", "Q", "Q1", "Q2", "Q3"]
 FinancialStatementChartStatement = Literal["BS", "IS", "CF"]
-FinancialStatementChartType = Literal["FY", "Q", "Q1", "Q2", "Q3", "Q4"]
-KeystatType = Literal["FY", "Q", "Q1", "Q2", "Q3", "Q4"]
-KeystatChartType = Literal["FY", "Q", "Q1", "Q2", "Q3", "Q4"]
-FlowOfFundsType = Literal["FY", "Q", "Q1", "Q2", "Q3", "Q4"]
+FinancialStatementChartType = Literal["FY", "Q", "Q1", "Q2", "Q3"]
+KeystatType = Literal["FY", "Q", "Q1", "Q2", "Q3"]
+KeystatChartType = Literal["FY", "Q", "Q1", "Q2", "Q3"]
+FlowOfFundsType = Literal["FY", "Q", "Q1", "Q2", "Q3"]
 CalendarType = Literal["IPO", "PUBLIC_EXPOSE", "REVERSE", "RIGHT", "RUPS_RESULT", "RUPS_SCHEDULE", "SPLIT", "WARRANT", "BONUS", "CONVERTION", "DIVIDEND"]
 BatchOrderBookMarket = Literal["RG", "NG", "TN"]
 BatchIntradayDataMarket = Literal["RG", "NG", "TN"]

@@ -123,6 +123,8 @@ class AnalysisResource:
         
         Update: Every time there is a UMA announcement from the Indonesia Stock Exchange
         
+        Limited to data for the last 2 years
+        
         HTTP: ``GET /analysis/uma``
         Cache tier: ``default``
         
@@ -163,6 +165,8 @@ class AnalysisResource:
           - active: true while the suspension is still in effect (end_date is null)
         
         Update: Every time there is a suspension or suspension-lift announcement from the Indonesia Stock Exchange
+        
+        Limited to data for the last 2 years (suspensions still active or ended within the last 2 years are included)
         
         HTTP: ``GET /analysis/suspend``
         Cache tier: ``default``
@@ -530,6 +534,8 @@ class AnalysisResource:
           - type: Action type based on the aggressor order (BUY, SELL, or UNKNOWN)
           - avg_price: Average price (Rupiah); equals price when unavailable
         
+        Today's complete running trade data is available from 18:00 WIB
+        
         Limited to data for the last 3 months
         
         HTTP: ``GET /analysis/running-trade/{code}``
@@ -540,7 +546,7 @@ class AnalysisResource:
             code: Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. (path)
             date: Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422). (required)
             page: Nomor halaman, dimulai dari 1. (optional, default ``1``, min ``1``)
-            limit: Jumlah transaksi per halaman. (optional, default ``50``, min ``1``, max ``500``)
+            limit: Jumlah transaksi per halaman. (optional, default ``50``, min ``1``, max ``1000``)
             type: Sisi transaksi: `BUY` = match di harga offer (inisiatif beli), `SELL` = match di harga bid (inisiatif jual), `ALL` = seluruh transaksi. Diabaikan saat jam bursa (tanggal hari ini, 08:45–16:15 WIB pada hari bursa); hanya berlaku pada pengambilan data sehari penuh. (optional, default ``ALL``)
             orderby: Kolom pengurutan: `TIME` = waktu transaksi, `PRICE` = harga, `VOLUME` = volume. Diabaikan saat jam bursa (tanggal hari ini, 08:45–16:15 WIB pada hari bursa); hanya berlaku pada pengambilan data sehari penuh. (optional, default ``TIME``)
             minimum: Volume minimal transaksi yang ditampilkan, dalam lembar (1 lot = 100 lembar). Berguna untuk menyaring transaksi besar. Diabaikan saat jam bursa (tanggal hari ini, 08:45–16:15 WIB pada hari bursa); hanya berlaku pada pengambilan data sehari penuh. (optional, min ``0``)
@@ -1396,7 +1402,7 @@ class AnalysisResource:
         
         Args:
             code: Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. (path)
-            range: Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir. Akun TRIAL dibatasi maksimal 12 bulan. (required, min ``1``, max ``36``)
+            range: Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir, maksimal 24 (2 tahun terakhir). Akun TRIAL dibatasi maksimal 12 bulan. (required, min ``1``, max ``24``)
         
         Returns:
             ShareholderKSEIResponse
@@ -1510,7 +1516,7 @@ class AnalysisResource:
         
         Args:
             code: Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. (path)
-            range: Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir. Akun TRIAL dibatasi maksimal 12 bulan. (required, min ``1``, max ``36``)
+            range: Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir, maksimal 24 (2 tahun terakhir). Akun TRIAL dibatasi maksimal 12 bulan. (required, min ``1``, max ``24``)
         
         Returns:
             ShareholderClassificationResponse
@@ -1670,7 +1676,7 @@ class AnalysisResource:
         
         Args:
             code: Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. (path)
-            range: Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir. Akun TRIAL dibatasi maksimal 12 bulan. (required, min ``1``, max ``36``)
+            range: Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir, maksimal 24 (2 tahun terakhir). Akun TRIAL dibatasi maksimal 12 bulan. (required, min ``1``, max ``24``)
         
         Returns:
             FreeFloatResponse
@@ -1711,7 +1717,7 @@ class AnalysisResource:
         Update: End of Day (EOD) every day at 18:00 WIB
         
         Limited to data for the last 2 years
-        Initial Data: 2016-01-01 [ENTERPRISE]
+        Initial Data: 2010-01-01 [ENTERPRISE]
         
         HTTP: ``GET /analysis/summary/stock/{code}``
         Cache tier: ``default``
@@ -1762,7 +1768,7 @@ class AnalysisResource:
         Update: End of Day (EOD) every day at 18:00 WIB
         
         Limited to data for the last 2 years
-        Initial Data: 2016-01-01 [ENTERPRISE]
+        Initial Data: 2010-01-01 [ENTERPRISE]
         
         HTTP: ``GET /analysis/summary/broker/{code}``
         Cache tier: ``default``
@@ -1961,7 +1967,7 @@ class AnalysisResource:
         Update: End of Day (EOD) every day at 18:00 WIB
         
         Limited to data for the last 2 years
-        Initial Data: 2016-01-01 [ENTERPRISE]
+        Initial Data: 2010-01-01 [ENTERPRISE]
         
         HTTP: ``GET /analysis/stalker/broker/{broker}/{stock}``
         Cache tier: ``default``
@@ -2014,7 +2020,7 @@ class AnalysisResource:
         Update: End of Day (EOD) every day at 18:00 WIB
         
         Limited to data for the last 2 years
-        Initial Data: 2016-01-01 [ENTERPRISE]
+        Initial Data: 2010-01-01 [ENTERPRISE]
         
         HTTP: ``GET /analysis/stalker/list/{code}``
         Cache tier: ``default``
@@ -2056,7 +2062,7 @@ class AnalysisResource:
         Update: End of Day (EOD) every day at 18:00 WIB
         
         Limited to data for the last 2 years
-        Initial Data: 2016-01-01 [ENTERPRISE]
+        Initial Data: 2010-01-01 [ENTERPRISE]
         
         HTTP: ``GET /analysis/summary-chart/stock/{code}``
         Cache tier: ``default``
@@ -2098,7 +2104,7 @@ class AnalysisResource:
         Update: End of Day (EOD) every day at 18:00 WIB
         
         Limited to data for the last 2 years
-        Initial Data: 2016-01-01 [ENTERPRISE]
+        Initial Data: 2010-01-01 [ENTERPRISE]
         
         HTTP: ``GET /analysis/summary-chart/broker/{code}``
         Cache tier: ``default``
@@ -2157,7 +2163,7 @@ class AnalysisResource:
         Update: End of Day (EOD) every day at 18:00 WIB
         
         Limited to data for the last 2 years
-        Initial Data: 2016-01-01 [ENTERPRISE]
+        Initial Data: 2010-01-01 [ENTERPRISE]
         
         HTTP: ``GET /analysis/inventory-chart/stock/{code}``
         Cache tier: ``default``
@@ -2219,7 +2225,7 @@ class AnalysisResource:
         Update: End of Day (EOD) every day at 18:00 WIB
         
         Limited to data for the last 2 years
-        Initial Data: 2016-01-01 [ENTERPRISE]
+        Initial Data: 2010-01-01 [ENTERPRISE]
         
         HTTP: ``GET /analysis/inventory-chart/broker/{code}``
         Cache tier: ``default``
@@ -2529,7 +2535,7 @@ class AnalysisResource:
         
         Args:
             code: Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. (path)
-            range: Jumlah tahun data historis untuk menghitung pola musiman harga bulanan, mis. `3` untuk 3 tahun terakhir. Nilai efektif maksimal 20. (required, min ``1``, max ``120``)
+            range: Jumlah tahun data historis untuk menghitung pola musiman harga bulanan, mis. `2` untuk 2 tahun terakhir. Nilai efektif maksimal 2 (nilai lebih besar dibatasi ke 2). (required, min ``1``, max ``120``)
         
         Returns:
             PriceSeasonalityResponse
@@ -2855,7 +2861,7 @@ class AnalysisResource:
         Income statement (IS) and cash flow (CF) periods are cumulative from the start of the fiscal year (year to date), as officially filed with IDX: Q1 = 3 months, Q2 = 6 months, Q3 = 9 months, FY = 12 months; values are not netted against the previous period. Balance sheet (BS) values are balances at period end.
         
         Response:
-        - columns: List of report periods from the latest, up to `limit` periods (default 8); null if there are no reports, each item contains:
+        - columns: List of report periods from the latest, up to `limit` periods (default 8 for `type=Q`, 2 otherwise); null if there are no reports, each item contains:
           - label: Period label, e.g. "Q2 2025" or "FY 2024"
           - year: Fiscal year
           - period: Period code (FY, Q1, Q2, Q3, Q4)
@@ -2884,8 +2890,8 @@ class AnalysisResource:
         Args:
             code: Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. (path)
             statement: Jenis laporan keuangan: `BS` = neraca (balance sheet), `IS` = laba rugi (income statement), `CF` = arus kas (cash flow). (required)
-            type: Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu. (required)
-            limit: Jumlah periode laporan terakhir yang ditampilkan. (optional, default ``8``, min ``1``, max ``8``)
+            type: Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu. (required)
+            limit: Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2). (optional, min ``1``, max ``8``)
         
         Returns:
             FinancialStatementResponse
@@ -2914,7 +2920,7 @@ class AnalysisResource:
         Response:
         - account_id: Charted account ID (matches the `account` parameter); null if the account is not found
         - name: Financial statement account name; null if the account is not found
-        - points: Data points per period from the latest, up to `limit` periods (default 8); null if there are no reports, each item contains:
+        - points: Data points per period from the latest, up to `limit` periods (default 8 for `type=Q`, 2 otherwise); null if there are no reports, each item contains:
           - date: Report period end date (YYYY-MM-DD format)
           - label: Period label, e.g. "Q2 2025" or "FY 2024"
           - amount: Account value for that period including rolled-up sub-accounts (Rupiah; 0 if no data)
@@ -2931,9 +2937,9 @@ class AnalysisResource:
         Args:
             code: Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. (path)
             statement: Jenis laporan keuangan: `BS` = neraca (balance sheet), `IS` = laba rugi (income statement), `CF` = arus kas (cash flow). (required)
-            type: Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu. (required)
+            type: Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu. (required)
             account: ID akun laporan keuangan (string 32 karakter) yang akan ditampilkan sebagai grafik. Gunakan nilai `rows[].id` dari response `/analysis/financial-statement/{code}` dengan `statement` yang sama; ID yang tidak ditemukan menghasilkan `account_id`/`name` null dengan `amount` 0. (required)
-            limit: Jumlah periode laporan terakhir yang ditampilkan. (optional, default ``8``, min ``1``, max ``8``)
+            limit: Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2). (optional, min ``1``, max ``8``)
         
         Returns:
             FinancialStatementChartResponse
@@ -2958,7 +2964,7 @@ class AnalysisResource:
         The source is the issuer's official IDX financial report, which is cumulative from the start of the fiscal year (year to date): Q1 = 3 months, Q2 = 6 months, Q3 = 9 months, FY = 12 months. Statistics ending in (Quarter) use a single quarter: income statement and cash flow items = the cumulative report less the previous quarter's cumulative report, balance sheet items = period-end balances. (TTM) = trailing 12 months, (Annualised) = year to date annualised.
         
         Response:
-        - columns: List of report periods from the latest, up to `limit` periods (default 8); null if there are no reports, each item contains:
+        - columns: List of report periods from the latest, up to `limit` periods (default 8 for `type=Q`, 2 otherwise); null if there are no reports, each item contains:
           - label: Period label, e.g. "Q2 2025" or "FY 2024"
           - year: Fiscal year
           - period: Period code (FY, Q1, Q2, Q3, Q4)
@@ -2982,8 +2988,8 @@ class AnalysisResource:
         
         Args:
             code: Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. (path)
-            type: Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu. (required)
-            limit: Jumlah periode terakhir yang ditampilkan. (optional, default ``8``, min ``1``, max ``8``)
+            type: Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu. (required)
+            limit: Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2). (optional, min ``1``, max ``8``)
         
         Returns:
             KeystatResponse
@@ -3026,9 +3032,9 @@ class AnalysisResource:
         
         Args:
             code: Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. (path)
-            type: Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu. (required)
+            type: Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu. (required)
             name: Nama rasio atau statistik kunci yang akan ditampilkan sebagai grafik, mis. `ROE`, `PER`, atau `PBV`. Gunakan nama yang sama persis dengan response `/analysis/keystat/{code}`. (required)
-            limit: Jumlah periode terakhir yang ditampilkan (default 8). Maksimal 8 untuk periode kuartalan (`Q`, `Q1`-`Q4`) dan 3 untuk `type=FY`; karena default 8 melebihi batas FY, `limit` (1-3) wajib diisi saat `type=FY`. (optional, default ``8``, min ``1``, max ``8``)
+            limit: Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2). (optional, min ``1``, max ``8``)
         
         Returns:
             KeystatChartResponse
@@ -3105,8 +3111,8 @@ class AnalysisResource:
         
         Args:
             code: Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. (path)
-            type: Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu. (required)
-            limit: Jumlah periode terakhir yang ditampilkan. (optional, default ``8``, min ``1``, max ``8``)
+            type: Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu. (required)
+            limit: Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2). (optional, min ``1``, max ``8``)
         
         Returns:
             FlowOfFundsResponse
@@ -3138,6 +3144,8 @@ class AnalysisResource:
           - type: Corporate action type (IPO, PUBLIC_EXPOSE, RUPS_SCHEDULE, RUPS_RESULT, DIVIDEND, RIGHT, WARRANT, BONUS, SPLIT, REVERSE, CONVERTION)
           - payload: Type-specific details as published by the exchange (keys vary per type, e.g. ExDate, DistDate, TradingPeriodStart; values are strings)
         
+        Limited to data for the last 2 years
+        
         HTTP: ``GET /analysis/calendar``
         Cache tier: ``default``
         
@@ -3162,6 +3170,8 @@ class AnalysisResource:
         page: Optional[int] = None,
         limit: Optional[int] = None,
         code: Optional[str] = None,
+        from_: Optional[Union[str, _date]] = None,
+        to: Optional[Union[str, _date]] = None,
     ) -> NewsResponse:
         """Stock News.
         
@@ -3178,6 +3188,8 @@ class AnalysisResource:
         
         Update: Follows the latest news posts
         
+        Limited to data for the last 2 years
+        
         HTTP: ``GET /analysis/news``
         Cache tier: ``default``
         
@@ -3185,6 +3197,8 @@ class AnalysisResource:
             page: Nomor halaman, dimulai dari 1. (optional, default ``1``, min ``1``)
             limit: Jumlah data per halaman, 1-100. (optional, default ``20``, min ``1``, max ``100``)
             code: Filter kode saham, mis. `BBCA` (opsional). (optional)
+            from_: Tanggal awal (`YYYY-MM-DD`, WIB), inklusif. Opsional; maksimal 2 tahun ke belakang, default 2 tahun terakhir. Harus lebih kecil atau sama dengan `to`. (optional)
+            to: Tanggal akhir (`YYYY-MM-DD`, WIB), inklusif. Opsional; default tanpa batas akhir. (optional)
         
         Returns:
             NewsResponse
@@ -3192,7 +3206,7 @@ class AnalysisResource:
         Raises:
             InvezgoError: on any API error (see ``invezgo.exceptions``); RateLimitError when every API key is rate limited.
         """
-        data = self._t.request("GET", "/analysis/news", path=None, query={"page": page, "limit": limit, "code": code}, body=None, cache="default")
+        data = self._t.request("GET", "/analysis/news", path=None, query={"page": page, "limit": limit, "code": code, "from": from_, "to": to}, body=None, cache="default")
         return cast("NewsResponse", data)
 
     def get_disclosure(
@@ -3202,6 +3216,8 @@ class AnalysisResource:
         limit: Optional[int] = None,
         code: Optional[str] = None,
         type: Optional[DisclosureType] = None,
+        from_: Optional[Union[str, _date]] = None,
+        to: Optional[Union[str, _date]] = None,
     ) -> DisclosureResponse:
         """Stock Disclosure Information.
         
@@ -3225,6 +3241,8 @@ class AnalysisResource:
         
         Update: Follows the latest report posts
         
+        Limited to data for the last 2 years
+        
         HTTP: ``GET /analysis/disclosure``
         Cache tier: ``default``
         
@@ -3233,6 +3251,8 @@ class AnalysisResource:
             limit: Jumlah data per halaman, 1-100. (optional, default ``20``, min ``1``, max ``100``)
             code: Filter kode saham, mis. `BBCA` (opsional). (optional)
             type: Filter tipe laporan (opsional, huruf besar/kecil bebas). (optional)
+            from_: Tanggal awal (`YYYY-MM-DD`, WIB), inklusif. Opsional; maksimal 2 tahun ke belakang, default 2 tahun terakhir. Harus lebih kecil atau sama dengan `to`. (optional)
+            to: Tanggal akhir (`YYYY-MM-DD`, WIB), inklusif. Opsional; default tanpa batas akhir. (optional)
         
         Returns:
             DisclosureResponse
@@ -3240,7 +3260,7 @@ class AnalysisResource:
         Raises:
             InvezgoError: on any API error (see ``invezgo.exceptions``); RateLimitError when every API key is rate limited.
         """
-        data = self._t.request("GET", "/analysis/disclosure", path=None, query={"page": page, "limit": limit, "code": code, "type": type}, body=None, cache="default")
+        data = self._t.request("GET", "/analysis/disclosure", path=None, query={"page": page, "limit": limit, "code": code, "type": type, "from": from_, "to": to}, body=None, cache="default")
         return cast("DisclosureResponse", data)
 
 

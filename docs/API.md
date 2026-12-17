@@ -657,7 +657,7 @@ Get shareholder data based on KSEI classification (foreign and domestic investor
 | Parameter | Tipe | Wajib | Default | Keterangan |
 |---|---|---|---|---|
 | `code` | `str` | ya |  | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `range` | `int` | ya |  | Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir. Akun TRIAL dibatasi maksimal 12 bulan. |
+| `range` | `int` | ya |  | Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir, maksimal 24 (2 tahun terakhir). Akun TRIAL dibatasi maksimal 12 bulan. |
 
 Return: `ShareholderKSEIResponse`
 
@@ -675,7 +675,7 @@ Get complete shareholder data with all investor classifications for a specific p
 | Parameter | Tipe | Wajib | Default | Keterangan |
 |---|---|---|---|---|
 | `code` | `str` | ya |  | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `range` | `int` | ya |  | Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir. Akun TRIAL dibatasi maksimal 12 bulan. |
+| `range` | `int` | ya |  | Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir, maksimal 24 (2 tahun terakhir). Akun TRIAL dibatasi maksimal 12 bulan. |
 
 Return: `ShareholderClassificationResponse`
 
@@ -710,7 +710,7 @@ Get the issuer's monthly free float share data for a specific period.
 | Parameter | Tipe | Wajib | Default | Keterangan |
 |---|---|---|---|---|
 | `code` | `str` | ya |  | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `range` | `int` | ya |  | Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir. Akun TRIAL dibatasi maksimal 12 bulan. |
+| `range` | `int` | ya |  | Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir, maksimal 24 (2 tahun terakhir). Akun TRIAL dibatasi maksimal 12 bulan. |
 
 Return: `FreeFloatResponse`
 
@@ -1079,7 +1079,7 @@ Get monthly stock price change table with seasonality analysis for a specific pe
 | Parameter | Tipe | Wajib | Default | Keterangan |
 |---|---|---|---|---|
 | `code` | `str` | ya |  | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `range` | `int` | ya |  | Jumlah tahun data historis untuk menghitung pola musiman harga bulanan, mis. `3` untuk 3 tahun terakhir. Nilai efektif maksimal 20. |
+| `range` | `int` | ya |  | Jumlah tahun data historis untuk menghitung pola musiman harga bulanan, mis. `2` untuk 2 tahun terakhir. Nilai efektif maksimal 2 (nilai lebih besar dibatasi ke 2). |
 
 Return: `PriceSeasonalityResponse`
 
@@ -1223,8 +1223,8 @@ Get company financial statement data based on report type and specific period.
 |---|---|---|---|---|
 | `code` | `str` | ya |  | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
 | `statement` | `FinancialStatementStatement ("BS", "IS", "CF")` | ya |  | Jenis laporan keuangan: `BS` = neraca (balance sheet), `IS` = laba rugi (income statement), `CF` = arus kas (cash flow). |
-| `type` | `FinancialStatementType ("FY", "Q", "Q1", "Q2", "Q3", "Q4")` | ya |  | Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu. |
-| `limit` | `int` | tidak | `8` | Jumlah periode laporan terakhir yang ditampilkan. |
+| `type` | `FinancialStatementType ("FY", "Q", "Q1", "Q2", "Q3")` | ya |  | Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu. |
+| `limit` | `int` | tidak |  | Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2). |
 
 Return: `FinancialStatementResponse`
 
@@ -1243,8 +1243,8 @@ Get chart data for financial statement visualization for a specific period.
 |---|---|---|---|---|
 | `code` | `str` | ya |  | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
 | `statement` | `FinancialStatementChartStatement ("BS", "IS", "CF")` | ya |  | Jenis laporan keuangan: `BS` = neraca (balance sheet), `IS` = laba rugi (income statement), `CF` = arus kas (cash flow). |
-| `type` | `FinancialStatementChartType ("FY", "Q", "Q1", "Q2", "Q3", "Q4")` | ya |  | Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu. |
-| `limit` | `int` | tidak | `8` | Jumlah periode laporan terakhir yang ditampilkan. |
+| `type` | `FinancialStatementChartType ("FY", "Q", "Q1", "Q2", "Q3")` | ya |  | Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu. |
+| `limit` | `int` | tidak |  | Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2). |
 | `account` | `str` | ya |  | ID akun laporan keuangan (string 32 karakter) yang akan ditampilkan sebagai grafik. Gunakan nilai `rows[].id` dari response `/analysis/financial-statement/{code}` dengan `statement` yang sama; ID yang tidak ditemukan menghasilkan `account_id`/`name` null dengan `amount` 0. |
 
 Return: `FinancialStatementChartResponse`
@@ -1263,8 +1263,8 @@ Get key statistics and important financial metrics of a company for a specific p
 | Parameter | Tipe | Wajib | Default | Keterangan |
 |---|---|---|---|---|
 | `code` | `str` | ya |  | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `type` | `KeystatType ("FY", "Q", "Q1", "Q2", "Q3", "Q4")` | ya |  | Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu. |
-| `limit` | `int` | tidak | `8` | Jumlah periode terakhir yang ditampilkan. |
+| `type` | `KeystatType ("FY", "Q", "Q1", "Q2", "Q3")` | ya |  | Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu. |
+| `limit` | `int` | tidak |  | Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2). |
 
 Return: `KeystatResponse`
 
@@ -1282,8 +1282,8 @@ Get chart data for key statistics visualization for a specific period.
 | Parameter | Tipe | Wajib | Default | Keterangan |
 |---|---|---|---|---|
 | `code` | `str` | ya |  | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `type` | `KeystatChartType ("FY", "Q", "Q1", "Q2", "Q3", "Q4")` | ya |  | Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu. |
-| `limit` | `int` | tidak | `8` | Jumlah periode terakhir yang ditampilkan (default 8). Maksimal 8 untuk periode kuartalan (`Q`, `Q1`-`Q4`) dan 3 untuk `type=FY`; karena default 8 melebihi batas FY, `limit` (1-3) wajib diisi saat `type=FY`. |
+| `type` | `KeystatChartType ("FY", "Q", "Q1", "Q2", "Q3")` | ya |  | Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu. |
+| `limit` | `int` | tidak |  | Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2). |
 | `name` | `str` | ya |  | Nama rasio atau statistik kunci yang akan ditampilkan sebagai grafik, mis. `ROE`, `PER`, atau `PBV`. Gunakan nama yang sama persis dengan response `/analysis/keystat/{code}`. |
 
 Return: `KeystatChartResponse`
@@ -1302,8 +1302,8 @@ Get a company's income statement flow of funds (Sankey) per period: revenue by p
 | Parameter | Tipe | Wajib | Default | Keterangan |
 |---|---|---|---|---|
 | `code` | `str` | ya |  | Kode saham emiten yang tercatat di BEI, mis. `BBCA`. Tidak case-sensitive. Daftar kode tersedia di `/analysis/list/stock`. |
-| `type` | `FlowOfFundsType ("FY", "Q", "Q1", "Q2", "Q3", "Q4")` | ya |  | Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu. |
-| `limit` | `int` | tidak | `8` | Jumlah periode terakhir yang ditampilkan. |
+| `type` | `FlowOfFundsType ("FY", "Q", "Q1", "Q2", "Q3")` | ya |  | Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu. |
+| `limit` | `int` | tidak |  | Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2). |
 
 Return: `FlowOfFundsResponse`
 
@@ -1331,7 +1331,7 @@ Return: `CalendarResponse`
 ### analysis.get_news
 
 ```python
-client.analysis.get_news(page=None, limit=None, code=None) -> NewsResponse
+client.analysis.get_news(page=None, limit=None, code=None, from_=None, to=None) -> NewsResponse
 ```
 
 **Stock News** — `GET /analysis/news` — cache `default`
@@ -1343,6 +1343,8 @@ Get the stock news listing (NEWS-category posts).
 | `page` | `int` | tidak | `1` | Nomor halaman, dimulai dari 1. |
 | `limit` | `int` | tidak | `20` | Jumlah data per halaman, 1-100. |
 | `code` | `str` | tidak |  | Filter kode saham, mis. `BBCA` (opsional). |
+| `from_` | `Union[str, datetime.date]` | tidak |  | Tanggal awal (`YYYY-MM-DD`, WIB), inklusif. Opsional; maksimal 2 tahun ke belakang, default 2 tahun terakhir. Harus lebih kecil atau sama dengan `to`. |
+| `to` | `Union[str, datetime.date]` | tidak |  | Tanggal akhir (`YYYY-MM-DD`, WIB), inklusif. Opsional; default tanpa batas akhir. |
 
 Return: `NewsResponse`
 
@@ -1350,7 +1352,7 @@ Return: `NewsResponse`
 ### analysis.get_disclosure
 
 ```python
-client.analysis.get_disclosure(page=None, limit=None, code=None, type=None) -> DisclosureResponse
+client.analysis.get_disclosure(page=None, limit=None, code=None, type=None, from_=None, to=None) -> DisclosureResponse
 ```
 
 **Stock Disclosure Information** — `GET /analysis/disclosure` — cache `default`
@@ -1363,6 +1365,8 @@ Get the IDX disclosure listing.
 | `limit` | `int` | tidak | `20` | Jumlah data per halaman, 1-100. |
 | `code` | `str` | tidak |  | Filter kode saham, mis. `BBCA` (opsional). |
 | `type` | `DisclosureType ("shareholder", "financial", "rups", "volatility_explanation", "press_release", "public_expose", "right_issue", "dividen", "ad_publication", "use_of_proceeds", "exchange_clarification", "trading_suspension", "operational_report", "annual_report", "financial_info", "rating", "structured_warrant", "bond", "management", "buyback", "ownership", "capital_action", "public_offering", "material_transaction", "agreement", "corporate_group", "articles_identity", "legal", "material_info", "other")` | tidak |  | Filter tipe laporan (opsional, huruf besar/kecil bebas). |
+| `from_` | `Union[str, datetime.date]` | tidak |  | Tanggal awal (`YYYY-MM-DD`, WIB), inklusif. Opsional; maksimal 2 tahun ke belakang, default 2 tahun terakhir. Harus lebih kecil atau sama dengan `to`. |
+| `to` | `Union[str, datetime.date]` | tidak |  | Tanggal akhir (`YYYY-MM-DD`, WIB), inklusif. Opsional; default tanpa batas akhir. |
 
 Return: `DisclosureResponse`
 
